@@ -1,0 +1,84 @@
+:root,
+[data-theme="innings-hq"] {
+  --bg-glass: rgba(18, 10, 47, 0.9);
+  --bg-glass-strong: rgba(14, 8, 36, 0.95);
+  --bg-panel: rgba(34, 22, 82, 0.88);
+  --bg-panel-soft: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(212, 255, 63, 0.55);
+  --brand-primary: #1b1142;
+  --brand-secondary: #342278;
+  --accent: #d4ff3f;
+  --accent-ink: #120a2f;
+  --accent-glow: rgba(212, 255, 63, 0.35);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(235, 238, 255, 0.78);
+  --text-muted: rgba(200, 206, 238, 0.58);
+  --team-a: #45b7ff;
+  --team-b: #ff8a2b;
+  --ball-dot: #4b5563;
+  --ball-run: #334155;
+  --ball-four: #2563eb;
+  --ball-six: #9333ea;
+  --ball-wicket: #e11d48;
+  --ball-wide: #65a30d;
+  --ball-noball: #d97706;
+  --ball-bye: #0d9488;
+  --ball-penalty: #ea580c;
+  --banner-four: linear-gradient(90deg, #0b3c9e 0%, #2563eb 50%, #38bdf8 100%);
+  --banner-six: linear-gradient(90deg, #581c87 0%, #9333ea 50%, #ec4899 100%);
+  --banner-wicket: linear-gradient(90deg, #7f1d1d 0%, #e11d48 50%, #fb7185 100%);
+  --banner-milestone: linear-gradient(90deg, #78350f 0%, #d97706 45%, #fde047 100%);
+  --banner-undo: linear-gradient(90deg, #1f2937 0%, #475569 100%);
+  --ticker-bg: rgba(10, 6, 28, 0.94);
+  --ticker-accent: #d4ff3f;
+  --shadow-broadcast: 0 22px 54px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="pro-dark"] {
+  --bg-glass: rgba(12, 16, 24, 0.92);
+  --bg-glass-strong: rgba(8, 11, 18, 0.96);
+  --bg-panel: rgba(24, 32, 46, 0.9);
+  --bg-panel-soft: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(56, 189, 248, 0.65);
+  --brand-primary: #0f172a;
+  --brand-secondary: #1e293b;
+  --accent: #38bdf8;
+  --accent-ink: #07111e;
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --ticker-bg: rgba(7, 10, 16, 0.95);
+  --ticker-accent: #38bdf8;
+}
+
+[data-theme="royal-blue"] {
+  --bg-glass: rgba(7, 26, 64, 0.92);
+  --bg-glass-strong: rgba(5, 19, 48, 0.96);
+  --bg-panel: rgba(14, 46, 108, 0.88);
+  --bg-panel-soft: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(251, 191, 36, 0.68);
+  --brand-primary: #0b2a66;
+  --brand-secondary: #1d4ed8;
+  --accent: #fbbf24;
+  --accent-ink: #1e1b08;
+  --accent-glow: rgba(251, 191, 36, 0.35);
+  --ticker-bg: rgba(4, 16, 40, 0.95);
+  --ticker-accent: #fbbf24;
+}
+
+[data-theme="emerald-gold"] {
+  --bg-glass: rgba(6, 36, 30, 0.92);
+  --bg-glass-strong: rgba(4, 24, 20, 0.96);
+  --bg-panel: rgba(12, 62, 50, 0.88);
+  --bg-panel-soft: rgba(255, 255, 255, 0.07);
+  --border-subtle: rgba(255, 255, 255, 0.15);
+  --border-accent: rgba(245, 158, 11, 0.65);
+  --brand-primary: #064e3b;
+  --brand-secondary: #047857;
+  --accent: #f59e0b;
+  --accent-ink: #1a1204;
+  --accent-glow: rgba(245, 158, 11, 0.35);
+  --ticker-bg: rgba(3, 20, 16, 0.95);
+  --ticker-accent: #f59e0b;
+}

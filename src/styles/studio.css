@@ -1,0 +1,240 @@
+.studio-shell {
+  min-height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at 10% 0%, #1d1546 0%, #09061a 52%);
+  color: #f8fafc;
+  padding: 20px 24px 32px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.studio-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.studio-title span {
+  color: #d4ff3f;
+}
+
+.studio-sub {
+  margin: 4px 0 0;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 14px;
+}
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.studio-stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.studio-viewport-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.st-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.st-chip--active {
+  background: #d4ff3f;
+  color: #120a2f;
+  border-color: #d4ff3f;
+}
+
+.studio-preview-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  min-height: 440px;
+}
+
+.studio-preview-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 255, 63, 0.25);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+}
+
+.studio-url-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.st-url-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.studio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(15, 11, 38, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.st-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.st-section:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.st-section__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #d4ff3f;
+}
+
+.st-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.st-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.st-btn {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.st-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.st-btn--accent {
+  background: #d4ff3f;
+  color: #120a2f;
+  border-color: #d4ff3f;
+}
+
+.st-btn--ghost {
+  background: transparent;
+}
+
+.st-btn--four {
+  background: #2563eb;
+  border-color: #60a5fa;
+}
+.st-btn--six {
+  background: #9333ea;
+  border-color: #c084fc;
+}
+.st-btn--wkt {
+  background: #e11d48;
+  border-color: #fb7185;
+}
+
+.st-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.st-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.st-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(2, 6, 23, 0.65);
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.st-input--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.st-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 13px;
+}
+
+.st-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+@media (max-width: 1080px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+}
