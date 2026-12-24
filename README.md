@@ -19,19 +19,19 @@ npm run verify:e2e  # Playwright multi-viewport resize, scene & live WS verifica
 
 ## Query Parameters
 
-| Param | Default | Options | Purpose |
-| --- | --- | --- | --- |
-| `api` | `VITE_API_BASE_URL` | URL | Backend REST base URL (e.g. `https://api.inningshq.com`) |
-| `ws` | derived from `api` | `ws://`/`wss://` | Backend WebSocket base URL override |
-| `theme` | `innings-hq` | `innings-hq`, `pro-dark`, `royal-blue`, `emerald-gold` | Broadcast color palette |
-| `fit` | `contain` | `contain`, `cover`, `stretch` | Viewport scaling mode (`contain` guarantees zero clipping) |
-| `bg` | `transparent` | `transparent`, `demo` | Use `transparent` for OBS/PRISM, `demo` for preview |
-| `weather` | `1` | `0`, `1` | Top-right Open-Meteo weather & time pill |
-| `lat`, `lon` | auto-geocode | number | Exact venue coordinates for weather |
-| `popups` | `1` | `0`, `1` | Auto-triggered Boundary / FOW / Over Summary popups |
-| `audio` | `0` | `0`, `1` | Browser TTS commentary (enable "Control audio via OBS") |
-| `sfx` | `0` | `0`, `1` | Web Audio API broadcast stingers (4/6/W/50/Over) |
-| `ticker` | none | text | Custom announcement appended to bottom marquee |
+| Param        | Default             | Options                                                | Purpose                                                    |
+| ------------ | ------------------- | ------------------------------------------------------ | ---------------------------------------------------------- |
+| `api`        | `VITE_API_BASE_URL` | URL                                                    | Optional backend REST base URL override                    |
+| `ws`         | derived from `api`  | `ws://`/`wss://`                                       | Backend WebSocket base URL override                        |
+| `theme`      | `innings-hq`        | `innings-hq`, `pro-dark`, `royal-blue`, `emerald-gold` | Broadcast color palette                                    |
+| `fit`        | `contain`           | `contain`, `cover`, `stretch`                          | Viewport scaling mode (`contain` guarantees zero clipping) |
+| `bg`         | `transparent`       | `transparent`, `demo`                                  | Use `transparent` for OBS/PRISM, `demo` for preview        |
+| `weather`    | `1`                 | `0`, `1`                                               | Top-right Open-Meteo weather & time pill                   |
+| `lat`, `lon` | auto-geocode        | number                                                 | Exact venue coordinates for weather                        |
+| `popups`     | `1`                 | `0`, `1`                                               | Auto-triggered Boundary / FOW / Over Summary popups        |
+| `audio`      | `0`                 | `0`, `1`                                               | Browser TTS commentary (enable "Control audio via OBS")    |
+| `sfx`        | `0`                 | `0`, `1`                                               | Web Audio API broadcast stingers (4/6/W/50/Over)           |
+| `ticker`     | none                | text                                                   | Custom announcement appended to bottom marquee             |
 
 ## Hosting & YouTube Live Setup
 

@@ -16,22 +16,28 @@ const VIEWPORT_PRESETS: { label: string; w: number; h: number }[] = [
   { label: "390×844 (Phone Port.)", w: 390, h: 844 },
 ];
 
-export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) {
+export function StudioPage({
+  initialConfig,
+}: {
+  initialConfig: OverlayConfig;
+}) {
   const [matchId, setMatchId] = useState(initialConfig.matchId ?? "1");
-  const [apiUrl, setApiUrl] = useState(
-    initialConfig.apiBaseUrl || "https://api.inningshq.com",
-  );
+  const [apiUrl, setApiUrl] = useState(initialConfig.apiBaseUrl);
   const [theme, setTheme] = useState<OverlayTheme>(initialConfig.theme);
   const [fit, setFit] = useState<StageFit>(initialConfig.fit);
   const [audio, setAudio] = useState(false);
   const [sfx, setSfx] = useState(false);
   const [weather, setWeather] = useState(true);
   const [popups, setPopups] = useState(true);
-  const [ticker, setTicker] = useState("NEXT MATCH AT 4:30 PM • STREAMED LIVE ON YOUTUBE");
+  const [ticker, setTicker] = useState(
+    "NEXT MATCH AT 4:30 PM • STREAMED LIVE ON YOUTUBE",
+  );
   const [longNames, setLongNames] = useState(false);
   const [copied, setCopied] = useState(false);
   const [previewIdx, setPreviewIdx] = useState(0);
-  const [payload, setPayload] = useState(() => createScenarioPayload("live", false));
+  const [payload, setPayload] = useState(() =>
+    createScenarioPayload("live", false),
+  );
   const [forcedBanner, setForcedBanner] = useState<
     "FOUR" | "SIX" | "WICKET" | "FIFTY" | "UNDO" | null
   >(null);
@@ -40,13 +46,18 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
   >(null);
 
   const origin =
-    typeof window !== "undefined" ? window.location.origin : "http://localhost:5175";
+    typeof window !== "undefined"
+      ? window.location.origin
+      : "http://localhost:5175";
 
   const generatedUrl = useMemo(
     () =>
       buildOverlayUrl(origin, {
         matchId,
-        api: apiUrl,
+        api:
+          apiUrl.trim() && apiUrl.trim() !== initialConfig.apiBaseUrl
+            ? apiUrl
+            : undefined,
         theme,
         fit,
         audio,
@@ -55,7 +66,19 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
         popups,
         ticker,
       }),
-    [origin, matchId, apiUrl, theme, fit, audio, sfx, weather, popups, ticker],
+    [
+      origin,
+      matchId,
+      apiUrl,
+      initialConfig.apiBaseUrl,
+      theme,
+      fit,
+      audio,
+      sfx,
+      weather,
+      popups,
+      ticker,
+    ],
   );
 
   const previewConfig: OverlayConfig = {
@@ -80,7 +103,9 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
     setPayload((cur) => applySimAction(cur, action));
   };
 
-  const jumpScenario = (scenario: "prematch" | "live" | "break" | "postmatch") => {
+  const jumpScenario = (
+    scenario: "prematch" | "live" | "break" | "postmatch",
+  ) => {
     setForcedBanner(null);
     setForcedPopup(null);
     setPayload(createScenarioPayload(scenario, longNames));
@@ -104,7 +129,8 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
             INNINGS HQ <span>BROADCAST OVERLAY STUDIO</span>
           </h1>
           <p className="studio-sub">
-            Zero-resize 1920×1080 overlay powered by Innings HQ WebSockets — ready for OBS Studio &amp; PRISM Live mobile.
+            Zero-resize 1920×1080 overlay powered by Innings HQ WebSockets —
+            ready for OBS Studio &amp; PRISM Live mobile.
           </p>
         </div>
         <div className="studio-header-actions">
@@ -153,7 +179,9 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
           </div>
 
           <div className="studio-url-box">
-            <label className="st-label">OBS / PRISM Live Browser Source URL (transparent background)</label>
+            <label className="st-label">
+              OBS / PRISM Live Browser Source URL (transparent background)
+            </label>
             <div className="st-url-row">
               <input
                 type="text"
@@ -161,7 +189,11 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
                 value={generatedUrl}
                 className="st-input st-input--mono"
               />
-              <button type="button" className="st-btn st-btn--accent" onClick={copyUrl}>
+              <button
+                type="button"
+                className="st-btn st-btn--accent"
+                onClick={copyUrl}
+              >
                 {copied ? "Copied!" : "Copy URL"}
               </button>
             </div>
@@ -172,42 +204,70 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
           <section className="st-section">
             <h2 className="st-section__title">Match Simulator</h2>
             <div className="st-grid-4">
-              {(["0", "1", "2", "3", "4", "6", "WD", "NB", "W", "FIFTY", "UNDO"] as SimAction[]).map(
-                (a) => (
-                  <button
-                    key={a}
-                    type="button"
-                    className={`st-btn ${
-                      a === "4"
-                        ? "st-btn--four"
-                        : a === "6"
-                          ? "st-btn--six"
-                          : a === "W"
-                            ? "st-btn--wkt"
-                            : ""
-                    }`}
-                    onClick={() => handleSim(a)}
-                  >
-                    {a}
-                  </button>
-                ),
-              )}
+              {(
+                [
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "6",
+                  "WD",
+                  "NB",
+                  "W",
+                  "FIFTY",
+                  "UNDO",
+                ] as SimAction[]
+              ).map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  className={`st-btn ${
+                    a === "4"
+                      ? "st-btn--four"
+                      : a === "6"
+                        ? "st-btn--six"
+                        : a === "W"
+                          ? "st-btn--wkt"
+                          : ""
+                  }`}
+                  onClick={() => handleSim(a)}
+                >
+                  {a}
+                </button>
+              ))}
             </div>
           </section>
 
           <section className="st-section">
             <h2 className="st-section__title">Match Phase</h2>
             <div className="st-grid-2">
-              <button type="button" className="st-btn" onClick={() => jumpScenario("prematch")}>
+              <button
+                type="button"
+                className="st-btn"
+                onClick={() => jumpScenario("prematch")}
+              >
                 Pre-Match
               </button>
-              <button type="button" className="st-btn" onClick={() => jumpScenario("live")}>
+              <button
+                type="button"
+                className="st-btn"
+                onClick={() => jumpScenario("live")}
+              >
                 Live Match
               </button>
-              <button type="button" className="st-btn" onClick={() => jumpScenario("break")}>
+              <button
+                type="button"
+                className="st-btn"
+                onClick={() => jumpScenario("break")}
+              >
                 Innings Break
               </button>
-              <button type="button" className="st-btn" onClick={() => jumpScenario("postmatch")}>
+              <button
+                type="button"
+                className="st-btn"
+                onClick={() => jumpScenario("postmatch")}
+              >
                 Post-Match
               </button>
             </div>
@@ -251,7 +311,9 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
                 className="st-btn"
                 onClick={() => {
                   setForcedBanner(null);
-                  setForcedPopup((p) => (p === "OVER_COMPLETE" ? null : "OVER_COMPLETE"));
+                  setForcedPopup((p) =>
+                    p === "OVER_COMPLETE" ? null : "OVER_COMPLETE",
+                  );
                 }}
               >
                 Over Summary
@@ -276,6 +338,7 @@ export function StudioPage({ initialConfig }: { initialConfig: OverlayConfig }) 
                 type="text"
                 value={apiUrl}
                 onChange={(e) => setApiUrl(e.target.value)}
+                placeholder="https://your-backend.example.com"
                 className="st-input"
               />
             </div>
