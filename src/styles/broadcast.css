@@ -193,16 +193,16 @@
 /* ================= BOTTOM SCOREBUG ================= */
 .scorebug {
   position: absolute;
-  left: 42px;
-  right: 42px;
-  bottom: 58px;
+  left: 0;
+  right: 0;
+  bottom: 36px;
   height: 128px;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.32fr) minmax(0, 1.13fr);
   background: var(--bg-glass-strong);
-  border: 1px solid var(--border-subtle);
   border-top: 2px solid var(--border-accent);
-  border-radius: 16px 16px 6px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
   backdrop-filter: blur(16px);
   box-shadow: var(--shadow-broadcast);
   overflow: hidden;
@@ -544,15 +544,15 @@
 /* ================= TICKER ================= */
 .hud-ticker {
   position: absolute;
-  left: 42px;
-  right: 42px;
-  bottom: 18px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 36px;
   display: flex;
   align-items: center;
   background: var(--ticker-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0 0 12px 12px;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -593,7 +593,7 @@
 .event-banner {
   position: absolute;
   left: 50%;
-  bottom: 208px;
+  bottom: 180px;
   transform: translateX(-50%);
   display: flex;
   align-items: stretch;
@@ -669,7 +669,7 @@
 .ctx-popup {
   position: absolute;
   right: 42px;
-  bottom: 210px;
+  bottom: 182px;
   width: 410px;
   padding: 18px 22px;
   background: var(--bg-glass-strong);

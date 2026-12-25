@@ -47,6 +47,13 @@ export function OverlayStage({
   }, []);
 
   const { scaleX, scaleY } = computeStageTransform(size.w, size.h, fit);
+  // On wider mobile landscape viewports (e.g. 19.5:9 / 20:9), expand the
+  // virtual stage width at uniform scale so bottom scorebug & ticker span
+  // 100% width with zero side gaps, distortion, or vertical cropping.
+  const canvasWidth =
+    fit === "contain" && scaleX === scaleY && size.w > 0 && size.h > 0
+      ? Math.max(STAGE_WIDTH, Math.round((size.w / scaleX) * 100) / 100)
+      : STAGE_WIDTH;
   const transform =
     scaleX === scaleY
       ? `scale(${scaleX})`
@@ -62,7 +69,11 @@ export function OverlayStage({
       <div
         data-testid="overlay-stage"
         className="stage-canvas"
-        style={{ transform }}
+        style={{
+          transform,
+          width: `${canvasWidth}px`,
+          flexBasis: `${canvasWidth}px`,
+        }}
       >
         {children}
       </div>
