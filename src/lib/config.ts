@@ -15,7 +15,10 @@ function deriveWsBaseUrl(apiBaseUrl: string): string {
     const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
     return `${proto}//${window.location.host}`;
   }
-  return apiBaseUrl.replace(/^http:\/\//i, "ws://").replace(/^https:\/\//i, "wss://").replace(/\/$/, "");
+  return apiBaseUrl
+    .replace(/^http:\/\//i, "ws://")
+    .replace(/^https:\/\//i, "wss://")
+    .replace(/\/$/, "");
 }
 
 function parseOptionalNumber(raw: string | null): number | undefined {
@@ -31,19 +34,29 @@ export function parseOverlayConfig(
   const params = new URLSearchParams(search);
   const pathMatch = /^\/overlay\/(\d+)\/?$/.exec(pathname);
   const queryMatchId = params.get("matchId")?.trim() || null;
-  const matchId = pathMatch?.[1] ?? (queryMatchId && /^\d+$/.test(queryMatchId) ? queryMatchId : null);
+  const matchId =
+    pathMatch?.[1] ??
+    (queryMatchId && /^\d+$/.test(queryMatchId) ? queryMatchId : null);
 
-  const envApi = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? "";
-  const envWs = (import.meta.env.VITE_WS_BASE_URL as string | undefined)?.trim() ?? "";
+  const envApi =
+    (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? "";
+  const envWs =
+    (import.meta.env.VITE_WS_BASE_URL as string | undefined)?.trim() ?? "";
 
   const apiBaseUrl = (params.get("api")?.trim() || envApi).replace(/\/$/, "");
-  const wsBaseUrl = (params.get("ws")?.trim() || envWs || deriveWsBaseUrl(apiBaseUrl)).replace(/\/$/, "");
+  const wsBaseUrl = (
+    params.get("ws")?.trim() ||
+    envWs ||
+    deriveWsBaseUrl(apiBaseUrl)
+  ).replace(/\/$/, "");
 
   const rawTheme = params.get("theme") as OverlayTheme | null;
-  const theme: OverlayTheme = rawTheme && VALID_THEMES.includes(rawTheme) ? rawTheme : "innings-hq";
+  const theme: OverlayTheme =
+    rawTheme && VALID_THEMES.includes(rawTheme) ? rawTheme : "innings-hq";
 
   const rawFit = params.get("fit") as StageFit | null;
-  const fit: StageFit = rawFit && VALID_FITS.includes(rawFit) ? rawFit : "contain";
+  const fit: StageFit =
+    rawFit && VALID_FITS.includes(rawFit) ? rawFit : "contain";
 
   const bg = params.get("bg") === "demo" ? "demo" : "transparent";
 
@@ -61,6 +74,7 @@ export function parseOverlayConfig(
     ticker: params.get("ticker")?.trim() || undefined,
     bg,
     popups: params.get("popups") !== "0",
+    paused: params.get("paused") === "1",
     forcedStage: params.get("stage")?.trim() || undefined,
   };
 }
@@ -87,7 +101,8 @@ export function buildOverlayUrl(
   const params = new URLSearchParams();
   if (opts.api) params.set("api", opts.api.trim());
   if (opts.ws) params.set("ws", opts.ws.trim());
-  if (opts.theme && opts.theme !== "innings-hq") params.set("theme", opts.theme);
+  if (opts.theme && opts.theme !== "innings-hq")
+    params.set("theme", opts.theme);
   if (opts.fit && opts.fit !== "contain") params.set("fit", opts.fit);
   if (opts.audio) params.set("audio", "1");
   if (opts.sfx) params.set("sfx", "1");

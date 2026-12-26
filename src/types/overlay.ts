@@ -143,6 +143,7 @@ export interface Snapshot {
   time: string | null;
   venue: string;
   video: string | null;
+  overs?: number | null;
   status: "scheduled" | "live" | "finished";
   revision: number;
   state: MatchState;
@@ -228,7 +229,11 @@ export type OverlayTheme =
 
 export type StageFit = "contain" | "cover" | "stretch";
 
-export type ConnectionState = "connecting" | "live" | "reconnecting" | "offline";
+export type ConnectionState =
+  | "connecting"
+  | "live"
+  | "reconnecting"
+  | "offline";
 
 export interface OverlayConfig {
   matchId: string | null;
@@ -244,6 +249,7 @@ export interface OverlayConfig {
   ticker?: string;
   bg: "transparent" | "demo";
   popups: boolean;
+  paused?: boolean;
   forcedStage?: string;
 }
 

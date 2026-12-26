@@ -10,6 +10,7 @@ import { EventBanner } from "../components/overlays/EventBanner";
 import { InningsBreakCarousel } from "../components/overlays/InningsBreakCarousel";
 import { PostMatchPresentation } from "../components/overlays/PostMatchPresentation";
 import { PreMatchView } from "../components/overlays/PreMatchView";
+import { StreamPausedOverlay } from "../components/overlays/StreamPausedOverlay";
 import {
   buildCommentaryLine,
   playBroadcastStinger,
@@ -38,7 +39,11 @@ interface OverlayViewProps {
   externalPayload?: OverlayPayload | null;
   externalConnection?: ConnectionState;
   forcedBannerKind?: "FOUR" | "SIX" | "WICKET" | "FIFTY" | "UNDO" | null;
-  forcedPopupKind?: "BOUNDARY_BREAKDOWN" | "FALL_OF_WICKETS" | "OVER_COMPLETE" | null;
+  forcedPopupKind?:
+    | "BOUNDARY_BREAKDOWN"
+    | "FALL_OF_WICKETS"
+    | "OVER_COMPLETE"
+    | null;
   forcedSlide?: number;
 }
 
@@ -54,7 +59,25 @@ export function OverlayView({
     createEventQueueState(),
   );
   const [weather, setWeather] = useState<WeatherInfo | null>(null);
+  const [streamPaused, setStreamPaused] = useState<boolean>(
+    Boolean(config.paused),
+  );
   const prevMatchRef = useRef<Snapshot | null>(null);
+
+  useEffect(() => {
+    setStreamPaused(Boolean(config.paused));
+  }, [config.paused]);
+
+  useEffect(() => {
+    const onPauseEvent = (event: Event) => {
+      const detail = (event as CustomEvent<{ paused?: boolean }>).detail;
+      if (typeof detail?.paused === "boolean") {
+        setStreamPaused(detail.paused);
+      }
+    };
+    window.addEventListener("inningshq:pause", onPauseEvent);
+    return () => window.removeEventListener("inningshq:pause", onPauseEvent);
+  }, []);
 
   const handleSnapshot = useCallback(
     (nextPayload: OverlayPayload, isInitial: boolean) => {
@@ -83,8 +106,10 @@ export function OverlayView({
           }
           if (config.sfx) {
             if (topBanner.kind === "FOUR") playBroadcastStinger("FOUR", true);
-            else if (topBanner.kind === "SIX") playBroadcastStinger("SIX", true);
-            else if (topBanner.kind === "WICKET") playBroadcastStinger("WICKET", true);
+            else if (topBanner.kind === "SIX")
+              playBroadcastStinger("SIX", true);
+            else if (topBanner.kind === "WICKET")
+              playBroadcastStinger("WICKET", true);
             else if (topBanner.kind === "FIFTY" || topBanner.kind === "HUNDRED")
               playBroadcastStinger("MILESTONE", true);
           }
@@ -153,7 +178,10 @@ export function OverlayView({
   }, [config.weather, venue, config.lat, config.lon]);
 
   const view = useMemo(
-    () => (payload ? deriveMatchView(payload.match, payload.meta, config.ticker) : null),
+    () =>
+      payload
+        ? deriveMatchView(payload.match, payload.meta, config.ticker)
+        : null,
     [payload, config.ticker],
   );
 
@@ -250,9 +278,19 @@ export function OverlayView({
       ) : (
         <ConnectionPill
           state={connection}
-          error={socket.error ?? (!config.matchId ? "Missing matchId parameter" : null)}
+          error={
+            socket.error ??
+            (!config.matchId ? "Missing matchId parameter" : null)
+          }
         />
       )}
+
+      <StreamPausedOverlay
+        visible={streamPaused}
+        view={view}
+        meta={payload?.meta ?? null}
+        stage={payload?.match.stage}
+      />
     </OverlayStage>
   );
 }

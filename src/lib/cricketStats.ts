@@ -37,7 +37,16 @@ export interface BowlerRowView {
 export interface BallPillView {
   key: string;
   label: string;
-  kind: "dot" | "run" | "four" | "six" | "wicket" | "wide" | "noball" | "bye" | "penalty";
+  kind:
+    | "dot"
+    | "run"
+    | "four"
+    | "six"
+    | "wicket"
+    | "wide"
+    | "noball"
+    | "bye"
+    | "penalty";
   total: number;
 }
 
@@ -179,7 +188,10 @@ export function formatDismissal(
   }
 }
 
-export function classifyDeliveryPill(d: RecentDelivery, idx: number): BallPillView {
+export function classifyDeliveryPill(
+  d: RecentDelivery,
+  idx: number,
+): BallPillView {
   const batRuns = d.batRuns ?? (!d.extra ? d.total : 0);
   if (d.wicket) {
     return {
@@ -296,7 +308,9 @@ function getCurrentOverDeliveries(inn: Innings): {
     return false;
   });
   // Handle leading wides/no-balls bowled right after over completion
-  const lastCompletedIdx = inn.recent.findLastIndex((d) => Boolean(d.overCompleted));
+  const lastCompletedIdx = inn.recent.findLastIndex((d) =>
+    Boolean(d.overCompleted),
+  );
   const merged =
     lastCompletedIdx >= 0 && lastCompletedIdx < inn.recent.length - 1
       ? inn.recent.slice(lastCompletedIdx + 1)
@@ -313,7 +327,8 @@ function buildOverFlow(inn: Innings): OverFlowItem[] {
   const map = new Map<number, { runs: number; wickets: number }>();
   for (const d of inn.recent) {
     const overNum =
-      d.overCompleted ?? Math.max(1, Math.floor(Math.max(d.balls - 1, 0) / 6) + 1);
+      d.overCompleted ??
+      Math.max(1, Math.floor(Math.max(d.balls - 1, 0) / 6) + 1);
     const cur = map.get(overNum) ?? { runs: 0, wickets: 0 };
     cur.runs += d.total;
     if (d.wicket) cur.wickets += 1;
@@ -323,7 +338,12 @@ function buildOverFlow(inn: Innings): OverFlowItem[] {
   let cum = 0;
   return sorted.map(([over, stats]) => {
     cum += stats.runs;
-    return { over, runs: stats.runs, wickets: stats.wickets, cumulativeRuns: cum };
+    return {
+      over,
+      runs: stats.runs,
+      wickets: stats.wickets,
+      cumulativeRuns: cum,
+    };
   });
 }
 
@@ -391,7 +411,7 @@ export function deriveMatchView(
   const activeInnings =
     phase === "INNINGS_BREAK"
       ? firstInnings
-      : inningsList.findLast((x) => x.started) ?? firstInnings;
+      : (inningsList.findLast((x) => x.started) ?? firstInnings);
 
   const battingTeam = activeInnings
     ? (teamById.get(activeInnings.team) ?? teamA)
@@ -401,7 +421,8 @@ export function deriveMatchView(
     : teamB;
 
   const superOver = Boolean(activeInnings?.superOver);
-  const maxOvers = superOver ? 1 : meta.cup.overs;
+  const matchOvers = match.overs ?? meta.cup.overs;
+  const maxOvers = superOver ? 1 : matchOvers;
   const totalBalls = maxOvers * 6;
   const ballsBowled = activeInnings?.balls ?? 0;
   const ballsLeft = Math.max(totalBalls - ballsBowled, 0);
@@ -431,7 +452,8 @@ export function deriveMatchView(
           balls: line.balls,
           fours: line.fours,
           sixes: line.sixes,
-          strikeRate: line.balls > 0 ? round1((line.runs * 100) / line.balls) : 0,
+          strikeRate:
+            line.balls > 0 ? round1((line.runs * 100) / line.balls) : 0,
           isStriker: activeInnings.striker === id,
           isPartner: activeInnings.partner === id,
           isOut: Boolean(line.out),
@@ -469,7 +491,9 @@ export function deriveMatchView(
     classifyDeliveryPill(d, i),
   );
   const thisOverRuns = overInfo.deliveries.reduce((s, d) => s + d.total, 0);
-  const thisOverWickets = overInfo.deliveries.filter((d) => Boolean(d.wicket)).length;
+  const thisOverWickets = overInfo.deliveries.filter((d) =>
+    Boolean(d.wicket),
+  ).length;
   const thisOverBallsLeft = Math.max(6 - overInfo.legalBallsInOver, 0);
 
   const countBoundaries = (inn: Innings | null) => {
@@ -498,7 +522,7 @@ export function deriveMatchView(
     const runsNeeded =
       phase === "INNINGS_BREAK" ? target : Math.max(target - runs, 0);
     const chaseBallsLeft =
-      phase === "INNINGS_BREAK" ? meta.cup.overs * 6 : ballsLeft;
+      phase === "INNINGS_BREAK" ? matchOvers * 6 : ballsLeft;
     const rrr =
       chaseBallsLeft > 0 ? round2((runsNeeded * 6) / chaseBallsLeft) : 0;
     chase = {
@@ -516,7 +540,10 @@ export function deriveMatchView(
   // Partnership approximation from active batters
   const partnership =
     striker && partner
-      ? { runs: striker.runs + partner.runs, balls: striker.balls + partner.balls }
+      ? {
+          runs: striker.runs + partner.runs,
+          balls: striker.balls + partner.balls,
+        }
       : null;
 
   // Toss text
